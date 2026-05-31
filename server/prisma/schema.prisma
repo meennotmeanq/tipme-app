@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id @default(uuid())
+  username       String   @unique
+  email          String   @unique
+  password       String
+  displayName    String
+  avatar         String?
+  bio            String?
+  socialLinks    Json?
+  minDonation    Int      @default(20)
+  promptpayId    String?
+  promptpayName  String?
+  totalReceived  Int      @default(0)
+  alertSound         String?
+  alertAnimation     String   @default("fade")
+  ttsEnabled         Boolean  @default(true)
+  ttsVoice           String?
+  
+  // Customization - Page
+  themeColor         String   @default("#8b5cf6")
+  backgroundUrl      String?
+
+  // Customization - Overlay
+  overlayNameColor   String   @default("#ec4899")
+  overlayAmountColor String   @default("#8b5cf6")
+  overlayTextColor   String   @default("#ffffff")
+  overlayImage       String?
+  overlayActionText  String   @default("โดเนท")
+
+  // Customization - Stream Goal
+  goalEnabled        Boolean  @default(false)
+  goalTitle          String   @default("เป้าหมายโดเนท")
+  goalTarget         Int      @default(1000)
+  goalCurrent        Int      @default(0)
+  goalColor          String   @default("#10b981")
+  goalBgColor        String   @default("#1f2937")
+  goalTextColor      String   @default("#ffffff")
+  goalThickness      Int      @default(32)
+  goalBorderStyle    String   @default("rounded-full")
+
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  donations Donation[]
+
+  @@map("users")
+}
+
+enum DonationStatus {
+  PENDING
+  VERIFYING
+  COMPLETED
+  REJECTED
+}
+
+model Donation {
+  id           String         @id @default(uuid())
+  creatorId    String
+  donorName    String         @default("Anonymous")
+  amount       Int
+  message      String?
+  status       DonationStatus @default(PENDING)
+  slipUrl      String?
+  slipTransRef String?
+  verifiedAt   DateTime?
+  createdAt    DateTime       @default(now())
+
+  creator User @relation(fields: [creatorId], references: [id])
+
+  @@index([creatorId])
+  @@index([slipTransRef])
+  @@map("donations")
+}
