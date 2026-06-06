@@ -1,4 +1,3 @@
-import React from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 
@@ -15,10 +14,10 @@ import Home from './pages/Home';
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth();
-  
+
   if (loading) return <div className="min-h-screen flex items-center justify-center">กำลังโหลด...</div>;
   if (!user) return <Navigate to="/login" replace />;
-  
+
   return children;
 };
 
@@ -31,46 +30,46 @@ export default function App() {
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        
-        <Route 
-          path="/dashboard" 
+
+        <Route
+          path="/dashboard"
           element={
             <ProtectedRoute>
               <Dashboard />
             </ProtectedRoute>
-          } 
+          }
         />
 
-        <Route 
-          path="/settings" 
+        <Route
+          path="/settings"
           element={
             <ProtectedRoute>
               <Settings />
             </ProtectedRoute>
-          } 
+          }
         />
 
-        <Route 
-          path="/history" 
+        <Route
+          path="/history"
           element={
             <ProtectedRoute>
               <History />
             </ProtectedRoute>
-          } 
+          }
         />
-        
+
         {/* Public Creator Profile */}
         <Route path="/:username" element={<CreatorPage />} />
-        
+
         {/* OBS Alert Overlay (Transparent Background) */}
         <Route path="/alert/:userId" element={<AlertOverlay />} />
-        
+
         {/* OBS Goal Overlay (Transparent Background) */}
         <Route path="/goal/:userId" element={<GoalOverlay />} />
-        
+
         {/* Landing Page */}
         <Route path="/" element={<Home />} />
-        
+
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

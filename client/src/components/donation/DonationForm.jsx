@@ -3,7 +3,7 @@ import { api } from '../../context/AuthContext';
 import { toast } from 'react-hot-toast';
 import { QRCodeSVG } from 'qrcode.react';
 import SlipUpload from './SlipUpload';
-import { FiMessageSquare, FiUser, FiDollarSign } from 'react-icons/fi';
+import { FiMessageSquare, FiUser } from 'react-icons/fi';
 
 const PRESET_AMOUNTS = [20, 50, 100, 500];
 
@@ -71,7 +71,7 @@ export default function DonationForm({ creator }) {
                   key={amt}
                   type="button"
                   onClick={() => setFormData({ ...formData, amount: amt })}
-                  className={`py-2 rounded-lg font-medium border transition-colors duration-200 ${formData.amount === amt
+                  className={`py-2 rounded-lg font-medium border transition-colors duration-200 hover:cursor-pointer ${formData.amount === amt
                     ? 'bg-blue-50 border-blue-500 text-blue-600'
                     : 'border-gray-300 text-gray-600 hover:bg-gray-50'
                     }`}
@@ -98,6 +98,7 @@ export default function DonationForm({ creator }) {
             <label className="block text-sm font-medium text-gray-700 mb-1">ชื่อของคุณ</label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                <FiUser />
               </div>
               <input
                 type="text"
@@ -113,6 +114,7 @@ export default function DonationForm({ creator }) {
             <label className="block text-sm font-medium text-gray-700 mb-1">ข้อความ (ให้ Siri อ่าน)</label>
             <div className="relative">
               <div className="absolute top-3 left-3 pointer-events-none text-gray-400">
+                <FiMessageSquare />
               </div>
               <textarea
                 rows="3"
@@ -127,7 +129,7 @@ export default function DonationForm({ creator }) {
           <button
             type="submit"
             disabled={loading || formData.amount < (creator.minDonation || 20)}
-            className="w-full py-4 px-4 btn-primary rounded-lg font-bold text-lg disabled:opacity-50"
+            className="w-full py-4 px-4 btn-primary rounded-lg font-bold text-lg disabled:opacity-50 hover:cursor-pointer"
             style={{ backgroundColor: 'var(--color-primary)' }}
           >
             {loading ? 'กำลังสร้าง QR Code...' : `สนับสนุน ${formData.amount} บาท`}

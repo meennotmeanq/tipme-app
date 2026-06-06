@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api, useAuth } from '../context/AuthContext';
-import { FiDollarSign, FiUsers, FiActivity } from 'react-icons/fi';
+import { FiUsers, FiActivity } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 
 export default function Dashboard() {
@@ -51,8 +51,8 @@ export default function Dashboard() {
                 <p className="text-gray-600 text-sm mb-1">ยอดโดเนทรวมทั้งหมด</p>
                 <h3 className="text-3xl font-bold text-gray-900">{(user?.totalReceived || 0).toLocaleString()} <span className="text-xl text-gray-500">THB</span></h3>
               </div>
-              <div className="p-3 bg-blue-50 rounded-lg text-blue-500">
-                <FiDollarSign className="w-6 h-6" />
+              <div className="p-3 bg-blue-50 rounded-lg text-blue-500 flex items-center justify-center font-bold text-xl w-12 h-12">
+                THB
               </div>
             </div>
           </div>

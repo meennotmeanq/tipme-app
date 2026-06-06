@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { api, useAuth } from '../context/AuthContext';
 import { toast } from 'react-hot-toast';
-import { FiSave, FiCopy, FiImage, FiMonitor, FiUser, FiDollarSign } from 'react-icons/fi';
+import { FiSave, FiCopy, FiImage, FiMonitor, FiUser } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 
 export default function Settings() {
@@ -214,7 +214,7 @@ export default function Settings() {
               onClick={() => setActiveTab('payment')}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200 text-left ${activeTab === 'payment' ? 'bg-blue-50 text-blue-600 font-bold border border-blue-200' : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'}`}
             >
-              <FiDollarSign /> การรับเงิน
+              <span className="font-bold">THB</span> การรับเงิน
             </button>
             <button 
               onClick={() => setActiveTab('page')}
