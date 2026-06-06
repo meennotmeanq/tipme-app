@@ -1,31 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #8b5cf6; /* violet-500 */
-  --color-primary-hover: #7c3aed; /* violet-600 */
-  --color-secondary: #ec4899; /* pink-500 */
-  
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-secondary: #60a5fa;
+
   --font-sans: 'Inter', 'Noto Sans Thai', sans-serif;
 }
 
-/* Custom base styles */
 @layer base {
   body {
-    @apply bg-gray-900 text-white antialiased font-sans;
+    @apply bg-white text-gray-900 antialiased font-sans;
   }
 }
 
-/* Custom utilities */
 @layer utilities {
-  .bg-gradient-primary {
-    @apply bg-gradient-to-r from-violet-500 to-pink-500;
+  .btn-primary {
+    @apply bg-blue-500 hover:bg-blue-600 text-white transition-colors duration-200;
   }
-  
-  .text-gradient-primary {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-violet-400 to-pink-400;
+
+  .text-brand {
+    @apply text-blue-600 font-semibold;
   }
-  
-  .glass-card {
-    @apply bg-gray-800/60 backdrop-blur-md border border-gray-700/50 shadow-xl;
+
+  .card {
+    @apply bg-white border border-gray-200 rounded-lg shadow-sm;
+  }
+
+  .input-field {
+    @apply w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors duration-200;
   }
 }

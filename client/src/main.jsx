@@ -17,8 +17,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             position="top-right"
           toastOptions={{
             style: {
-              background: '#333',
-              color: '#fff',
+              background: '#fff',
+              color: '#111827',
+              border: '1px solid #e5e7eb',
             }
           }} 
         />

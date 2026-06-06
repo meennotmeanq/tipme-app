@@ -27,7 +27,7 @@ export default function App() {
   const isOverlay = location.pathname.startsWith('/alert') || location.pathname.startsWith('/goal');
 
   return (
-    <div className={`min-h-screen font-sans text-gray-100 ${isOverlay ? 'bg-transparent' : 'bg-gray-900'}`}>
+    <div className={`min-h-screen font-sans text-gray-900 ${isOverlay ? 'bg-transparent' : 'bg-white'}`}>
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />

@@ -13,14 +13,12 @@ export default function SlipUpload({ donationId, onSuccess }) {
     const selectedFile = e.target.files[0];
     if (!selectedFile) return;
 
-    // Check if it's an image
     if (!selectedFile.type.startsWith('image/')) {
       return toast.error('กรุณาอัปโหลดไฟล์รูปภาพเท่านั้น');
     }
 
     setFile(selectedFile);
-    
-    // Create preview
+
     const reader = new FileReader();
     reader.onloadend = () => {
       setPreview(reader.result);
@@ -34,7 +32,7 @@ export default function SlipUpload({ donationId, onSuccess }) {
     }
 
     setUploading(true);
-    
+
     const formData = new FormData();
     formData.append('slip', file);
 
@@ -44,8 +42,7 @@ export default function SlipUpload({ donationId, onSuccess }) {
           'Content-Type': 'multipart/form-data',
         },
       });
-      
-      // Success!
+
       onSuccess(data.donation);
     } catch (error) {
       toast.error(error.response?.data?.error || 'เกิดข้อผิดพลาดในการตรวจสอบสลิป');
@@ -61,43 +58,43 @@ export default function SlipUpload({ donationId, onSuccess }) {
 
   return (
     <div className="w-full">
-      <input 
-        type="file" 
-        accept="image/*" 
-        onChange={handleFileChange} 
+      <input
+        type="file"
+        accept="image/*"
+        onChange={handleFileChange}
         ref={fileInputRef}
-        className="hidden" 
+        className="hidden"
       />
-      
+
       {!preview ? (
-        <button 
+        <button
           onClick={() => fileInputRef.current?.click()}
-          className="w-full border-2 border-dashed border-violet-500/50 hover:border-violet-500 bg-violet-500/10 hover:bg-violet-500/20 text-violet-300 py-8 px-4 rounded-xl flex flex-col items-center justify-center transition-all cursor-pointer"
+          className="w-full border-2 border-dashed border-blue-300 hover:border-blue-500 bg-blue-50 hover:bg-blue-100 text-blue-600 py-8 px-4 rounded-lg flex flex-col items-center justify-center transition-colors duration-200 cursor-pointer"
         >
-          <FiUploadCloud className="w-10 h-10 mb-2 text-violet-400" />
+          <FiUploadCloud className="w-10 h-10 mb-2 text-blue-500" />
           <span className="font-medium">กดเพื่อแนบสลิปการโอนเงิน</span>
           <span className="text-xs text-gray-500 mt-1">รองรับไฟล์ JPG, PNG</span>
         </button>
       ) : (
         <div className="w-full">
           <div className="relative mb-4">
-            <img 
-              src={preview} 
-              alt="Slip Preview" 
-              className="w-full max-h-64 object-contain rounded-xl border border-gray-700 bg-black/50"
+            <img
+              src={preview}
+              alt="Slip Preview"
+              className="w-full max-h-64 object-contain rounded-lg border border-gray-200 bg-gray-50"
             />
-            <button 
+            <button
               onClick={() => { setFile(null); setPreview(null); }}
-              className="absolute top-2 right-2 bg-gray-900/80 hover:bg-gray-800 text-white p-2 rounded-full text-sm backdrop-blur-sm transition-colors"
+              className="absolute top-2 right-2 bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 p-2 rounded-lg text-sm transition-colors duration-200"
             >
               เปลี่ยนรูป
             </button>
           </div>
-          
+
           <button
             onClick={handleUpload}
             disabled={uploading}
-            className="w-full py-4 px-4 bg-green-500 hover:bg-green-600 text-white rounded-lg font-bold text-lg transition-colors flex items-center justify-center gap-2 disabled:opacity-50 shadow-lg"
+            className="w-full py-4 px-4 btn-primary rounded-lg font-bold text-lg flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {uploading ? 'กำลังตรวจสอบสลิปอัตโนมัติ...' : (
               <>
