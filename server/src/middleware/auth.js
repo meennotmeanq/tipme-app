@@ -46,6 +46,9 @@ export async function authenticate(req, res, next) {
         goalTextColor: true,
         goalThickness: true,
         goalBorderStyle: true,
+        bankName: true,
+        bankAccountNo: true,
+        bankAccountName: true,
       },
     });
 

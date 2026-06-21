@@ -61,6 +61,9 @@ router.get('/:username', async (req, res, next) => {
         promptpayName: true,
         themeColor: true,
         backgroundUrl: true,
+        bankName: true,
+        bankAccountNo: true,
+        bankAccountName: true,
       },
     });
 
@@ -81,6 +84,10 @@ router.get('/:username', async (req, res, next) => {
       themeColor: user.themeColor,
       backgroundUrl: user.backgroundUrl,
       hasPromptpay: !!user.promptpayId,
+      hasBankAccount: !!(user.bankName && user.bankAccountNo),
+      bankName: user.bankName,
+      bankAccountNo: user.bankAccountNo,
+      bankAccountName: user.bankAccountName,
     };
 
     res.json({ user: publicUser });
@@ -111,6 +118,7 @@ router.get('/id/:id', async (req, res, next) => {
         goalTextColor: true,
         goalThickness: true,
         goalBorderStyle: true,
+        goalAnimation: true,
         ttsEnabled: true,
         ttsVoice: true,
       },
@@ -156,6 +164,10 @@ router.put('/profile', authenticate, async (req, res, next) => {
       goalTextColor,
       goalThickness,
       goalBorderStyle,
+      goalAnimation,
+      bankName,
+      bankAccountNo,
+      bankAccountName,
     } = req.body;
 
     const updateData = {};
@@ -186,6 +198,10 @@ router.put('/profile', authenticate, async (req, res, next) => {
     if (goalTextColor !== undefined) updateData.goalTextColor = goalTextColor;
     if (goalThickness !== undefined) updateData.goalThickness = goalThickness;
     if (goalBorderStyle !== undefined) updateData.goalBorderStyle = goalBorderStyle;
+    if (goalAnimation !== undefined) updateData.goalAnimation = goalAnimation;
+    if (bankName !== undefined) updateData.bankName = sanitize(bankName);
+    if (bankAccountNo !== undefined) updateData.bankAccountNo = bankAccountNo;
+    if (bankAccountName !== undefined) updateData.bankAccountName = sanitize(bankAccountName);
 
     const user = await prisma.user.update({
       where: { id: req.user.id },
@@ -222,6 +238,10 @@ router.put('/profile', authenticate, async (req, res, next) => {
         goalTextColor: true,
         goalThickness: true,
         goalBorderStyle: true,
+        goalAnimation: true,
+        bankName: true,
+        bankAccountNo: true,
+        bankAccountName: true,
       },
     });
 

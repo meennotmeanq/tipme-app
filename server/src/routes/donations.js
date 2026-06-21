@@ -16,7 +16,7 @@ const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 *
 // POST /api/donations — Create a new donation (public)
 router.post('/', donationLimiter, async (req, res, next) => {
   try {
-    const { creatorId, donorName, amount, message } = req.body;
+    const { creatorId, donorName, amount, message, paymentMethod } = req.body;
 
     if (!creatorId || !amount) {
       return res.status(400).json({ error: 'กรุณาระบุ creator และจำนวนเงิน' });
@@ -30,22 +30,27 @@ router.post('/', donationLimiter, async (req, res, next) => {
     // Check creator exists and has promptpay
     const creator = await prisma.user.findUnique({
       where: { id: creatorId },
-      select: { id: true, minDonation: true, promptpayId: true, promptpayName: true },
+      select: { id: true, minDonation: true, promptpayId: true, promptpayName: true, bankName: true, bankAccountNo: true, bankAccountName: true },
     });
 
     if (!creator) {
       return res.status(404).json({ error: 'ไม่พบ Creator' });
     }
 
-    if (!creator.promptpayId) {
+    const method = paymentMethod || 'PROMPTPAY';
+
+    if (method === 'PROMPTPAY' && !creator.promptpayId) {
       return res.status(400).json({ error: 'Creator ยังไม่ได้ตั้งค่า PromptPay' });
+    }
+
+    if (method === 'BANK_TRANSFER' && (!creator.bankName || !creator.bankAccountNo)) {
+      return res.status(400).json({ error: 'Creator ยังไม่ได้ตั้งค่าบัญชีธนาคาร' });
     }
 
     if (parsedAmount < creator.minDonation) {
       return res.status(400).json({ error: `จำนวนเงินขั้นต่ำคือ ${creator.minDonation} บาท` });
     }
 
-    // Create donation record
     const donation = await prisma.donation.create({
       data: {
         creatorId,
@@ -53,17 +58,25 @@ router.post('/', donationLimiter, async (req, res, next) => {
         amount: parsedAmount,
         message: sanitize(message) || null,
         status: 'PENDING',
+        paymentMethod: method,
       },
     });
 
-    // Generate PromptPay QR
-    const qrPayload = generatePromptPayQR(creator.promptpayId, parsedAmount);
+    // Build response based on payment method
+    const responseData = { donation };
 
-    res.status(201).json({
-      donation,
-      qrPayload,
-      promptpayName: creator.promptpayName,
-    });
+    if (method === 'PROMPTPAY') {
+      responseData.qrPayload = generatePromptPayQR(creator.promptpayId, parsedAmount);
+      responseData.promptpayName = creator.promptpayName;
+    } else if (method === 'BANK_TRANSFER') {
+      responseData.bankInfo = {
+        bankName: creator.bankName,
+        bankAccountNo: creator.bankAccountNo,
+        bankAccountName: creator.bankAccountName,
+      };
+    }
+
+    res.status(201).json(responseData);
   } catch (error) {
     next(error);
   }

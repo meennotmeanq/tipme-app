@@ -1,0 +1,88 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  email     String   @unique
+  password  String
+  displayName String
+
+  // Profile
+  avatar       String?
+  bio          String?
+  socialLinks  Json?
+  themeColor   String?
+  backgroundUrl String?
+
+  // PromptPay
+  promptpayId   String?
+  promptpayName String?
+  minDonation   Int      @default(20)
+  totalReceived Int      @default(0)
+
+  // Bank Account
+  bankName        String?
+  bankAccountNo   String?
+  bankAccountName String?
+
+  // Alert Settings
+  alertSound     String?
+  alertAnimation String?
+  ttsEnabled     Boolean  @default(false)
+  ttsVoice       String?
+
+  // Overlay Settings
+  overlayNameColor   String?
+  overlayAmountColor String?
+  overlayTextColor   String?
+  overlayImage       String?
+  overlayActionText  String?
+
+  // Goal Settings
+  goalEnabled     Boolean  @default(false)
+  goalTitle       String?
+  goalTarget      Int      @default(0)
+  goalCurrent     Int      @default(0)
+  goalColor       String?
+  goalBgColor     String?
+  goalTextColor   String?
+  goalThickness   Int?
+  goalBorderStyle String?
+  goalAnimation   String?
+
+  // Relations
+  donations Donation[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Donation {
+  id         String   @id @default(cuid())
+  creatorId  String
+  donorName  String   @default("Anonymous")
+  amount     Int
+  message    String?
+  status        String   @default("PENDING")
+  paymentMethod String   @default("PROMPTPAY")
+
+  slipTransRef String?
+  verifiedAt   DateTime?
+
+  creator User @relation(fields: [creatorId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([creatorId])
+  @@index([slipTransRef])
+}

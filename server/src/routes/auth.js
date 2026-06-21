@@ -135,6 +135,9 @@ router.post('/login', authLimiter, async (req, res, next) => {
         goalTextColor: user.goalTextColor,
         goalThickness: user.goalThickness,
         goalBorderStyle: user.goalBorderStyle,
+        bankName: user.bankName,
+        bankAccountNo: user.bankAccountNo,
+        bankAccountName: user.bankAccountName,
       },
       token,
     });

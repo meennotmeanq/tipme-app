@@ -36,7 +36,7 @@ export default function CreatorPage() {
     return (
       <div className="min-h-screen flex items-center justify-center p-4 bg-gray-50">
         <div className="card p-8 text-center max-w-md w-full">
-          <h1 className="text-4xl mb-4">😢</h1>
+          <h1 className="text-4xl mb-4">404 Not Found</h1>
           <h2 className="text-xl font-bold mb-2 text-gray-900">ไม่พบหน้าเว็บนี้</h2>
           <p className="text-gray-600">{error || 'หน้าเว็บที่คุณค้นหาไม่มีอยู่จริง'}</p>
         </div>
@@ -63,7 +63,7 @@ export default function CreatorPage() {
           <div className="card p-8 text-center sticky top-12 border-t-4" style={{ borderColor: 'var(--color-primary)' }}>
             <div className="w-32 h-32 mx-auto rounded-full mb-6 p-1" style={{ background: 'var(--color-primary)' }}>
               <img
-                src={creator.avatar || `https://ui-avatars.com/api/?name=${creator.displayName}&background=${(creator.themeColor || '#3b82f6').replace('#','')}&color=fff&size=128`}
+                src={creator.avatar || `https://ui-avatars.com/api/?name=${creator.displayName}&background=${(creator.themeColor || '#3b82f6').replace('#', '')}&color=fff&size=128`}
                 alt={creator.displayName}
                 className="w-full h-full rounded-full object-cover border-4 border-white"
               />
@@ -81,12 +81,12 @@ export default function CreatorPage() {
         </div>
 
         <div className="w-full md:w-1/2">
-          {creator.hasPromptpay ? (
+          {(creator.hasPromptpay || creator.hasBankAccount) ? (
             <DonationForm creator={creator} />
           ) : (
             <div className="card p-8 text-center border-amber-200 bg-amber-50">
               <h2 className="text-xl font-bold text-amber-600 mb-2">ยังไม่เปิดรับโดเนท</h2>
-              <p className="text-gray-600">ครีเอเตอร์นี้ยังไม่ได้ตั้งค่าบัญชีรับเงิน (PromptPay) กรุณากลับมาใหม่ภายหลัง</p>
+              <p className="text-gray-600">ครีเอเตอร์นี้ยังไม่ได้ตั้งค่าบัญชีรับเงิน กรุณากลับมาใหม่ภายหลัง</p>
             </div>
           )}
         </div>

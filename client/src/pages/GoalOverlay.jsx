@@ -78,7 +78,7 @@ export default function GoalOverlay() {
             }}
           >
             <div 
-              className={`h-full transition-all duration-1000 ease-out flex items-center justify-end px-4 ${borderClass}`}
+              className={`h-full flex items-center justify-end px-4 ${borderClass} anim-goal-${settings.goalAnimation || 'smooth'}`}
               style={{ 
                 width: `${percentage}%`,
                 backgroundColor: settings.goalColor,

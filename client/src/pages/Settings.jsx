@@ -31,7 +31,11 @@ export default function Settings() {
     goalBgColor: '#1f2937',
     goalTextColor: '#ffffff',
     goalThickness: 32,
-    goalBorderStyle: 'rounded-full'
+    goalBorderStyle: 'rounded-full',
+    goalAnimation: 'smooth',
+    bankName: '',
+    bankAccountNo: '',
+    bankAccountName: '',
   });
   
   const [saving, setSaving] = useState(false);
@@ -81,7 +85,11 @@ export default function Settings() {
         goalBgColor: user.goalBgColor || '#1f2937',
         goalTextColor: user.goalTextColor || '#ffffff',
         goalThickness: user.goalThickness || 32,
-        goalBorderStyle: user.goalBorderStyle || 'rounded-full'
+        goalBorderStyle: user.goalBorderStyle || 'rounded-full',
+        goalAnimation: user.goalAnimation || 'smooth',
+        bankName: user.bankName || '',
+        bankAccountNo: user.bankAccountNo || '',
+        bankAccountName: user.bankAccountName || '',
       });
     }
   }, [user]);
@@ -329,6 +337,53 @@ export default function Settings() {
                         />
                       </div>
                     </div>
+
+                    <h2 className="text-xl font-bold border-b border-gray-200 text-gray-900 pb-2 mt-8">บัญชีธนาคาร (โอนตรง)</h2>
+                    <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-4 text-sm text-green-700">
+                      เพิ่มบัญชีธนาคารเพื่อให้ผู้โดเนทสามารถเลือกโอนเงินเข้าบัญชีธนาคารของคุณได้โดยตรง
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-600 mb-1">ธนาคาร</label>
+                        <select
+                          value={formData.bankName}
+                          onChange={(e) => setFormData({...formData, bankName: e.target.value})}
+                          className="input-field"
+                        >
+                          <option value="">-- เลือกธนาคาร --</option>
+                          <option value="กสิกรไทย (KBANK)">กสิกรไทย (KBANK)</option>
+                          <option value="กรุงเทพ (BBL)">กรุงเทพ (BBL)</option>
+                          <option value="ไทยพาณิชย์ (SCB)">ไทยพาณิชย์ (SCB)</option>
+                          <option value="กรุงไทย (KTB)">กรุงไทย (KTB)</option>
+                          <option value="กรุงศรีอยุธยา (BAY)">กรุงศรีอยุธยา (BAY)</option>
+                          <option value="ทหารไทยธนชาต (TTB)">ทหารไทยธนชาต (TTB)</option>
+                          <option value="ออมสิน (GSB)">ออมสิน (GSB)</option>
+                          <option value="เกียรตินาคินภัทร (KKP)">เกียรตินาคินภัทร (KKP)</option>
+                          <option value="ซีไอเอ็มบีไทย (CIMBT)">ซีไอเอ็มบีไทย (CIMBT)</option>
+                          <option value="ยูโอบี (UOB)">ยูโอบี (UOB)</option>
+                          <option value="แลนด์แอนด์เฮ้าส์ (LHBANK)">แลนด์แอนด์เฮ้าส์ (LHBANK)</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-600 mb-1">เลขบัญชี</label>
+                        <input
+                          type="text" value={formData.bankAccountNo}
+                          onChange={(e) => setFormData({...formData, bankAccountNo: e.target.value})}
+                          className="input-field"
+                          placeholder="xxx-x-xxxxx-x"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-600 mb-1">ชื่อบัญชี</label>
+                        <input
+                          type="text" value={formData.bankAccountName}
+                          onChange={(e) => setFormData({...formData, bankAccountName: e.target.value})}
+                          className="input-field"
+                          placeholder="ชื่อ-สกุล เจ้าของบัญชี"
+                        />
+                      </div>
+                    </div>
                   </div>
                 )}
 
@@ -543,6 +598,18 @@ export default function Settings() {
                               </select>
                             </div>
                             <div>
+                              <label className="block text-sm font-medium text-gray-600 mb-2">รูปแบบแอนิเมชัน</label>
+                              <select 
+                                value={formData.goalAnimation} 
+                                onChange={(e) => setFormData({...formData, goalAnimation: e.target.value})}
+                                className="input-field"
+                              >
+                                <option value="smooth">เรียบง่าย (Smooth)</option>
+                                <option value="striped">ลายทางวิ่ง (Striped)</option>
+                                <option value="pulse">คลื่นแสง (Pulse)</option>
+                              </select>
+                            </div>
+                            <div>
                               <label className="block text-sm font-medium text-gray-600 mb-2">สีข้อความเป้าหมาย</label>
                               <div className="flex items-center gap-2">
                                 <input type="color" value={formData.goalTextColor} onChange={(e) => setFormData({...formData, goalTextColor: e.target.value})} className="w-8 h-8 rounded cursor-pointer p-0 border-0 bg-transparent" />
@@ -604,7 +671,7 @@ export default function Settings() {
                                 }}
                               >
                                 <div 
-                                  className={`h-full transition-all duration-1000 ease-out flex items-center justify-end px-2 ${formData.goalBorderStyle}`}
+                                  className={`h-full flex items-center justify-end px-2 ${formData.goalBorderStyle} anim-goal-${formData.goalAnimation}`}
                                   style={{ 
                                     width: `${Math.min(100, ((user?.goalCurrent || 0) / formData.goalTarget) * 100)}%`,
                                     backgroundColor: formData.goalColor,

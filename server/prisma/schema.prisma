@@ -46,6 +46,7 @@ model User {
   goalTextColor      String   @default("#ffffff")
   goalThickness      Int      @default(32)
   goalBorderStyle    String   @default("rounded-full")
+  goalAnimation      String   @default("smooth")
 
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
